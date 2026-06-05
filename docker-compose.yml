@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gost-guide-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gost_user
+      POSTGRES_PASSWORD: gost_password
+      POSTGRES_DB: gost_guide_pro
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gost_user -d gost_guide_pro"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
